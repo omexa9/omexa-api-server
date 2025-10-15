@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+scikit-learn
+
+Add the actual LLM and RAG library dependencies here once chosen,
+e.g., sentence-transformers, transformers

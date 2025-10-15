@@ -1,0 +1,110 @@
+OMEXA API Server: Step-by-Step Deployment Guide for Render (Free Tier)
+This guide shows you exactly how to take your omexa_api_server.py file and deploy it to a live, public address using Render's free Web Service tier.
+
+Phase 1: Preparing Your Files on GitHub
+Render connects directly to code repositories, so you must first place your files in a free GitHub account.
+
+Create a GitHub Account: If you haven't already, go to the GitHub website and create a free account.
+
+Create a New Repository: Log in to GitHub, click the + sign (top right), and select New repository.
+
+Give it a name (e.g., omexa-api-server).
+
+Ensure it is set to Public (or Render won't be able to access it for the free plan).
+
+Click Create repository.
+
+Upload Your Files:
+
+On the new repository page, click the "Add file" dropdown and select "Upload files."
+
+Drag and drop the following two files into the upload area:
+
+omexa_api_server.py (Your server logic)
+
+requirements.txt (The list of libraries)
+
+Click the green "Commit changes" button at the bottom.
+
+Phase 2: Connecting to Render
+Now we connect Render to the code you just uploaded.
+
+Log in to Render: Go to the Render website and log in (or create your free account, which often uses your GitHub login).
+
+Start a New Web Service:
+
+On your Render Dashboard, click the "New" button.
+
+Select "Web Service."
+
+Connect GitHub:
+
+Render will ask you to connect a Git repository.
+
+Click "Connect" next to GitHub.
+
+Find the repository you created (e.g., omexa-api-server) in the list and click "Connect."
+
+Phase 3: Configuring the Deployment
+This is where you tell Render how to run your Python code.
+
+Setting
+
+Value
+
+Explanation
+
+Name
+
+omexa-api
+
+(A friendly name for your service)
+
+Region
+
+(Select the closest region to you)
+
+(Improves speed)
+
+Branch
+
+main or master
+
+(The default branch of your GitHub repo)
+
+Root Directory
+
+(Leave this blank)
+
+
+
+Runtime
+
+Python 3
+
+(This is the language your server is written in)
+
+Build Command
+
+pip install -r requirements.txt
+
+(Tells Render to install all necessary libraries)
+
+Start Command
+
+uvicorn omexa_api_server:app --host 0.0.0.0 --port 10000
+
+(Tells Render to start your FastAPI app, app, from the file omexa_api_server.py)
+
+Select Free Tier: Scroll down to the Instance Type and ensure "Free" is selected.
+
+Click "Create Web Service."
+
+Phase 4: Getting the Public URL
+Wait for Deployment: Render will now start building the service. This takes several minutes as it installs libraries and starts the server. You can watch the Logs tab.
+
+Check Status: When the deployment is complete, the status will change to "Live."
+
+Find the URL: At the top of the service dashboard, you will see a public web address (e.g., https://omexa-api.onrender.com).
+
+This public URL is the API address you will plug into your OMEXA interface (index.html)!
