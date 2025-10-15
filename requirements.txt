@@ -4,5 +4,7 @@ pydantic
 numpy
 scikit-learn
 
-Add the actual LLM and RAG library dependencies here once chosen,
-e.g., sentence-transformers, transformers
+These are the actual libraries you would need for the full RAG system
+once you fully implement the Llama-3-Meditron-8B model:
+transformers
+sentence-transformers
